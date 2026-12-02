@@ -1,0 +1,65 @@
+# ==========================================================
+# .gitignore pensado para investigación en psicología
+# Todo lo listado aquí es ignorado por Git (no se sube)
+# ==========================================================
+
+# 1. PRIVACIDAD Y ÉTICA: nunca subir datos crudos o identificables
+data/raw/*
+!data/raw/README.md
+*crudo*
+*raw*
+*identificable*
+*confidencial*
+
+# Bases pesadas o propietarios de encuestas (si quieres subir una versión
+# anonimizada, expórtala a CSV en data/clean/)
+*.sav
+*.zsav
+*.por
+*.dta
+*.xlsx
+*.xls
+
+# 2. Claves, tokens y credenciales (NUNCA al repo)
+.env
+.env.*
+*.key
+*.pem
+*secret*
+*token*
+
+# 3. Archivos temporales de R / RStudio / Quarto
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+*_cache/
+*_files/
+
+# 4. Archivos temporales de Python / Jupyter
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# 5. Outputs regenerables (descomenta si NO quieres versionar figuras/tablas)
+# output/*
+# !output/.gitkeep
+
+# 6. Archivos pesados de audio / video (subir a OSF, Zenodo o Dataverse)
+*.mp4
+*.mov
+*.avi
+*.wav
+*.mp3
+*.m4a
+*.zip
+*.7z
+
+# 7. Basura del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*

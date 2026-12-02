@@ -1,0 +1,1323 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Git y GitHub para investigación en psicología · UTA–UCN 2026</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f172a'/><text x='50%' y='68%' text-anchor='middle' font-family='monospace' font-size='18' font-weight='bold' fill='%2338bdf8'>G</text></svg>">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/black.css">
+
+  <style>
+    :root {
+      --bg0: #0a0f1d;
+      --bg1: #0f172a;
+      --fg: #eaf0f6;
+      --muted: #98abc0;
+      --accent: #38bdf8;
+      --accent2: #a78bfa;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --bad: #fb7185;
+      --card: rgba(255, 255, 255, 0.055);
+      --card-strong: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.13);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --r-main-font-size: 31px;
+    }
+
+    body, .reveal-viewport {
+      background:
+        radial-gradient(950px 620px at 10% 8%, rgba(167, 139, 250, 0.18), transparent 58%),
+        radial-gradient(950px 620px at 92% 22%, rgba(56, 189, 248, 0.15), transparent 58%),
+        radial-gradient(700px 500px at 50% 100%, rgba(52, 211, 153, 0.08), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1)) !important;
+    }
+
+    .reveal {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 31px;
+      color: var(--fg);
+    }
+
+    .reveal .slides {
+      text-align: left;
+    }
+
+    .reveal section {
+      padding: 4px 12px 18px 12px;
+      box-sizing: border-box;
+    }
+
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+      letter-spacing: -0.02em;
+      text-transform: none;
+      margin: 0 0 0.22em 0;
+      font-weight: 700;
+    }
+
+    .reveal h1 { font-size: 1.72em; line-height: 1.08; }
+    .reveal h2 { font-size: 1.24em; line-height: 1.15; }
+    .reveal h3 { font-size: 0.86em; color: var(--muted); font-weight: 500; }
+
+    .reveal p, .reveal li {
+      font-size: 0.72em;
+      line-height: 1.34;
+      margin: 0.16em 0;
+    }
+
+    .reveal ul, .reveal ol {
+      margin: 0.22em 0 0 1.05em;
+    }
+
+    .reveal a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(56, 189, 248, 0.45);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .reveal a:hover {
+      color: #bae6fd;
+      border-bottom-color: #bae6fd;
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.46em;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .muted { color: var(--muted); }
+    .accent { color: var(--accent); }
+    .accent2 { color: var(--accent2); }
+    .ok { color: var(--ok); }
+    .warn { color: var(--warn); }
+    .bad { color: var(--bad); }
+
+    .mono {
+      font-family: var(--mono);
+      font-size: 0.92em;
+    }
+
+    .pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.5em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      vertical-align: middle;
+    }
+
+    .pill.ok { border-color: rgba(52, 211, 153, 0.4); background: rgba(52, 211, 153, 0.12); color: #a7f3d0; }
+    .pill.warn { border-color: rgba(251, 191, 36, 0.4); background: rgba(251, 191, 36, 0.12); color: #fde68a; }
+    .pill.bad { border-color: rgba(251, 113, 133, 0.45); background: rgba(251, 113, 133, 0.12); color: #fecdd3; }
+    .pill.acc { border-color: rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.12); color: #bae6fd; }
+    .pill.acc2 { border-color: rgba(167, 139, 250, 0.4); background: rgba(167, 139, 250, 0.12); color: #ddd6fe; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 15px;
+      margin-top: 10px;
+    }
+
+    .card.ok-border { border-color: rgba(52, 211, 153, 0.35); background: rgba(52, 211, 153, 0.05); }
+    .card.warn-border { border-color: rgba(251, 191, 36, 0.35); background: rgba(251, 191, 36, 0.05); }
+    .card.bad-border { border-color: rgba(251, 113, 133, 0.4); background: rgba(251, 113, 133, 0.06); }
+    .card.acc-border { border-color: rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.05); }
+    .card.acc2-border { border-color: rgba(167, 139, 250, 0.35); background: rgba(167, 139, 250, 0.05); }
+
+    .card-title {
+      font-size: 0.72em;
+      font-weight: 700;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+      margin-top: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+      margin-top: 10px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .grid-2 > .card, .grid-3 > .card, .grid-4 > .card {
+      margin-top: 0;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .hr {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.12);
+      margin: 10px 0;
+    }
+
+    .callout {
+      margin-top: 11px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border-left: 4px solid var(--accent);
+      background: rgba(56, 189, 248, 0.09);
+      font-size: 0.64em;
+      line-height: 1.32;
+    }
+
+    .callout.warn {
+      border-left-color: var(--warn);
+      background: rgba(251, 191, 36, 0.09);
+      color: var(--fg);
+    }
+
+    .callout.bad {
+      border-left-color: var(--bad);
+      background: rgba(251, 113, 133, 0.1);
+      color: var(--fg);
+    }
+
+    .callout.ok {
+      border-left-color: var(--ok);
+      background: rgba(52, 211, 153, 0.09);
+      color: var(--fg);
+    }
+
+    /* Logos */
+    .logos {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+    }
+
+    .logos img {
+      height: 36px;
+      width: auto;
+      margin: 0 !important;
+      border: none !important;
+      background: none !important;
+      box-shadow: none !important;
+      opacity: 0.92;
+    }
+
+    .logos img.tall { height: 46px; }
+
+    /* Fake file list for chaos slide */
+    .file-list {
+      font-family: var(--mono);
+      font-size: 0.56em;
+      line-height: 1.55;
+      background: rgba(5, 8, 16, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+
+    .file-list .f-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 2px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .file-list .f-row:last-child { border-bottom: none; }
+    .file-list .f-meta { color: var(--muted); font-size: 0.9em; }
+
+    /* Code block */
+    .codebox {
+      font-family: var(--mono);
+      font-size: 0.53em;
+      line-height: 1.48;
+      background: rgba(5, 8, 16, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 15px;
+      white-space: pre;
+      overflow-x: auto;
+      color: #dbeafe;
+    }
+
+    .codebox .cm { color: #64748b; }
+    .codebox .kw { color: #f472b6; }
+    .codebox .st { color: #34d399; }
+
+    /* Tables */
+    .tbl {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.58em;
+    }
+
+    .tbl th, .tbl td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+      vertical-align: top;
+      line-height: 1.3;
+    }
+
+    .tbl th {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .tbl tr.hl td {
+      background: rgba(56, 189, 248, 0.07);
+    }
+
+    /* Repo card */
+    .repo-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .repo-name {
+      font-family: var(--mono);
+      font-size: 0.64em;
+      font-weight: 700;
+    }
+
+    .repo-desc {
+      font-size: 0.58em;
+      color: #cbd5e1;
+      line-height: 1.32;
+    }
+
+    .repo-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    /* Vocabulary cards */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .vocab-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 11px;
+    }
+
+    .vocab-word {
+      font-family: var(--mono);
+      font-size: 0.82em;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .vocab-def {
+      font-size: 0.56em;
+      line-height: 1.35;
+      color: #dbe6f2;
+    }
+
+    /* Logo box for Git vs GitHub */
+    .brand-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .brand-head svg {
+      width: 36px;
+      height: 36px;
+      flex: none;
+    }
+
+    /* Persistent subtle footer */
+    .deck-footer {
+      position: fixed;
+      left: 22px;
+      bottom: 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: rgba(152, 171, 192, 0.55);
+      z-index: 20;
+      pointer-events: none;
+      letter-spacing: 0.04em;
+    }
+
+    .reveal .progress { height: 5px; }
+    .reveal .progress span { background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+    .reveal .slide-number { color: rgba(234, 240, 246, 0.55); font-family: var(--mono); font-size: 13px; }
+  </style>
+</head>
+
+<body>
+  <div class="deck-footer">Git &amp; GitHub en Psicología · Doctorado UTA–UCN · @heelgueta</div>
+
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- ============================================================ -->
+      <!-- 1. PORTADA -->
+      <!-- ============================================================ -->
+      <section data-transition="fade">
+        <div class="kicker">
+          <span>Charla + Demos en vivo</span>
+          <span class="pill acc">Doctorado en Psicología UTA–UCN</span>
+          <span class="pill">Arica + Online · Dic 2026</span>
+        </div>
+
+        <h1>
+          <span class="accent">Git</span> y <span class="accent2">GitHub</span> para investigación en psicología
+        </h1>
+        <h3>Cómo organizar tus análisis, abrir tu trabajo y dejar de perder versiones (sin volverte programador/a)</h3>
+
+        <div class="card" style="margin-top: 20px;">
+          <div class="between">
+            <div>
+              <p style="font-size: 0.78em; margin: 0;"><strong>Herman Elgueta Sepúlveda</strong></p>
+              <p class="muted" style="margin: 3px 0 0 0;">Departamento de Psicología · Universidad de Magallanes · <span class="mono">@heelgueta</span></p>
+            </div>
+            <div class="logos">
+              <img src="assets/uta.png" alt="UTA" class="tall">
+              <img src="assets/ucn.png" alt="UCN" class="tall">
+              <img src="assets/umag.png" alt="UMAG">
+              <img src="assets/lamp.png" alt="LAMP">
+            </div>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Saludo a quienes están en Arica (UTA) y a quienes se conectan desde Antofagasta/Coquimbo (UCN).
+          Esta versión recoge lo aprendido del workshop en ACMME 2026, pero dada vuelta: primero vemos para qué sirve y ejemplos reales de psicología, y recién después el mínimo de vocabulario y cómo empezar sin sufrir.
+        </aside>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 2. HOJA DE RUTA -->
+      <!-- ============================================================ -->
+      <section>
+        <div class="kicker">Hoja de ruta · ~50–60 min</div>
+        <h2>De qué vamos a hablar hoy</h2>
+
+        <div class="grid-2" style="margin-top: 14px;">
+          <div class="card">
+            <div class="card-title"><span>1. El problema y el potencial</span><span class="pill">8 min</span></div>
+            <p class="muted">Por qué no es una herramienta solo para "hacer software" y dónde encaja en un doctorado en psicología.</p>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>2. Galería de repos reales</span><span class="pill acc">12 min</span></div>
+            <p class="muted">Análisis + datos, herramientas, libros/sitios y trucos especialmente útiles para psicología.</p>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>3. El mínimo de Git + 5 caminos</span><span class="pill acc2">20 min</span></div>
+            <p class="muted">Solo 5 palabras + cómo subir tu primer repo (web, app, RStudio, VS Code o IA) + demos en vivo.</p>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>4. Por qué SÍ, por qué NO y licencias</span><span class="pill warn">10 min</span></div>
+            <p class="muted">Ética, datos sensibles, `.gitignore`, licencias sin enredos y checklist para partir esta semana.</p>
+          </div>
+        </div>
+
+        <div class="callout ok">
+          Todo el material —estas diapos, una <strong>guía de bolsillo</strong> y una <strong>carpeta plantilla</strong>— queda disponible al final para que lo revises con calma.
+        </div>
+
+        <aside class="notes">
+          Aclarar que quienes están online en UCN pueden abrir los links después; no necesitan instalar nada durante la charla.
+        </aside>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 3. EL DOLOR COMÚN -->
+      <!-- ============================================================ -->
+      <section>
+        <div class="kicker">Bloque 1 · El problema</div>
+        <h2>¿Te suena conocida esta carpeta?</h2>
+
+        <div class="grid-2" style="align-items: center;">
+          <div class="file-list">
+            <div class="f-row"><span>📄 analisis_tesis.R</span><span class="f-meta">12 mar</span></div>
+            <div class="f-row"><span>📄 analisis_tesis_v2.R</span><span class="f-meta">19 mar</span></div>
+            <div class="f-row"><span>📄 analisis_tesis_FINAL.R</span><span class="f-meta">04 abr</span></div>
+            <div class="f-row"><span>📄 analisis_tesis_FINAL_profe.R</span><span class="f-meta">18 abr</span></div>
+            <div class="f-row"><span class="warn">📄 analisis_FINAL_v3_AHORA_SI.R</span><span class="f-meta">02 may</span></div>
+            <div class="f-row"><span class="bad">📄 analisis_FINAL_v3_revision_R2.R</span><span class="f-meta">14 oct</span></div>
+            <div class="f-row"><span class="muted">📊 base_encuesta_NO_TOCAR_copia2.xlsx</span><span class="f-meta">??</span></div>
+          </div>
+
+          <div>
+            <div class="card">
+              <p><strong>Escenario clásico a los 8 meses:</strong></p>
+              <ul>
+                <li class="fragment">Un revisor te pide rehacer la Tabla 2 excluyendo 4 casos atípicos.</li>
+                <li class="fragment">¿Cuál de los 6 scripts generó los números del manuscrito enviado?</li>
+                <li class="fragment">¿Qué cambiaste entre abril y octubre?</li>
+                <li class="fragment">Tu "yo del pasado" no responde correos.</li>
+              </ul>
+            </div>
+            <div class="callout fragment">
+              No es falta de orden personal: es usar <strong>nombres de archivo</strong> para un trabajo que debería hacer una herramienta.
+            </div>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Preguntar rápido (en sala y en chat UCN): ¿quién tiene hoy una carpeta con un "_FINAL_v2" o "_AHORA_SI"? Siempre levantan la mano todos.
+        </aside>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 4. CONTEXTO: CIENCIA ABIERTA -->
+      <!-- ============================================================ -->
+      <section>
+        <div class="kicker">Bloque 1 · Contexto</div>
+        <h2>De dónde viene esta conversación en psicología</h2>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><span>Una historia que nos remeció</span><span class="pill warn">2009–2011</span></div>
+            <ul>
+              <li><strong>Diederik Stapel</strong> (psicología social): decenas de artículos fabricados y retractados.</li>
+              <li>Empujó a toda la disciplina a preguntarse: <em>¿cómo sé que tu análisis realmente sale de tus datos?</em></li>
+              <li>Hoy las revistas, ANID/FONDECYT y comités piden cada vez más <strong>transparencia y reproducibilidad</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>El ecosistema hoy</span><span class="pill acc">Complementarios</span></div>
+            <ul>
+              <li><strong>Google Drive / Dropbox:</strong> cómodos para borradores, pero pésimos para rastrear cambios en código o citar versiones.</li>
+              <li><strong>OSF:</strong> estándar en psicología para preregistros, materiales y datos pesados.</li>
+              <li><strong>Git + GitHub:</strong> trazabilidad exacta línea por línea de tus scripts, análisis y documentos.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout ok">
+          No hay que elegir uno: <strong>OSF y GitHub se conectan directamente</strong>. Puedes llevar tu código en GitHub y mostrar todo el proyecto unificado en OSF.
+        </div>
+
+        <aside class="notes">
+          En ACMME esta parte funcionó bien como motivación. Aquí la conectamos directo con la idea de que OSF y GitHub no son rivales.
+        </aside>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 5. NO ES SOLO SOFTWARE -->
+      <!-- ============================================================ -->
+      <section>
+        <div class="kicker">Bloque 1 · Cambio de foco</div>
+        <h2>GitHub no es solo para "hacer software"</h2>
+        <h3>Piénsalo como una escala de uso gradual en investigación psicológica</h3>
+
+        <div class="grid-4" style="margin-top: 14px;">
+          <div class="card ok-border">
+            <span class="pill ok">Nivel 1</span>
+            <p style="margin-top: 8px;"><strong>Solo tus scripts</strong></p>
+            <p class="muted">Código de R, Python, sintaxis SPSS, Mplus o Stata + un <code>README</code> explicando el orden.</p>
+          </div>
+
+          <div class="card acc-border">
+            <span class="pill acc">Nivel 2</span>
+            <p style="margin-top: 8px;"><strong>Análisis + datos</strong></p>
+            <p class="muted">Scripts + datos <strong>anonimizados o sintéticos</strong> + diccionario + informe HTML (Quarto / Rmd).</p>
+          </div>
+
+          <div class="card acc2-border">
+            <span class="pill acc2">Nivel 3</span>
+            <p style="margin-top: 8px;"><strong>Materiales y web</strong></p>
+            <p class="muted">Cuestionarios, estímulos, experimentos <code>jsPsych</code>, manuscritos, diapositivas o tu web/CV.</p>
+          </div>
+
+          <div class="card">
+            <span class="pill">Nivel 4</span>
+            <p style="margin-top: 8px;"><strong>Herramientas</strong></p>
+            <p class="muted">Módulos de jamovi, paquetes de R/Python, dashboards o flujos automatizados.</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Idea clave:</strong> el 80 % del beneficio para tu tesis doctoral está en los <strong>Niveles 1 y 2</strong>. Nunca necesitas llegar al Nivel 4 para que valga la pena.
+        </div>
+
+        <aside class="notes">
+          Este es el gran aprendizaje respecto a la charla anterior: mucha gente en psicología ve GitHub y piensa "eso es para informáticos que programan apps". Mostrarles los niveles 1 y 2 baja inmediatamente la barrera.
+        </aside>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 6. GALERÍA 1: ANÁLISIS + DATOS -->
+      <!-- ============================================================ -->
+      <section>
+        <div class="kicker">Bloque 2 · Galería de ejemplos reales (1/3)</div>
+        <h2>Proyectos de análisis y datos en psicología</h2>
+
+        <div class="grid-3" style="margin-top: 12px;">
+          <div class="repo-card">
+            <div>
+              <div class="repo-name"><a href="https://github.com/mvuorre/jepg-2023" target="_blank">mvuorre/jepg-2023</a></div>
+              <p class="repo-desc" style="margin-top: 6px;">Suplemento modelo de un paper en <em>JEP: General</em> (curiosidad y confianza). Solo 5 cosas en la raíz: <code>README.md</code>, <code>Analysis.Rmd</code>, <code>data/</code>, <code>LICENSE</code> y <code>CITATION.cff</code>.</p>
+            </div>
+            <div class="repo-tags">
+              <span class="pill ok">Paper + datos</span>
+              <span class="pill">CC-BY-4.0</span>
+              <span class="pill acc">Modelo ideal</span>
+            </div>
+          </div>
+
+          <div class="repo-card">
+            <div>
+              <div class="repo-name"><a href="https://github.com/heelgueta/uwlpuq" target="_blank">heelgueta/uwlpuq</a></div>
+              <p class="repo-desc" style="margin-top: 6px;">Análisis real de encuesta sobre humedales urbanos en Punta Arenas. Scripts numerados (<code>00cleanup.R</code> → <code>31irt-2pl.R</code> → <code>41sem.R</code> → <code>56map-ggplot.R</code>), <strong>sin subir datos crudos</strong>.</p>
+            </div>
+            <div class="repo-tags">
+              <span class="pill acc">Solo código</span>
+              <span class="pill">IRT / CFA / SEM</span>
+              <span class="pill">Chile</span>
+            </div>
+          </div>
+
+          <div class="repo-card">
+            <div>
+              <div class="repo-name"><a href="https://github.com/heelgueta/mapa-eh2-rt" target="_blank">heelgueta/mapa-eh2-rt</a></div>
+              <p class="repo-desc" style="margin-top: 6px;">Análisis de tiempos de respuesta en encuesta sobre hidrógeno verde en Villa Punta Delgada. Incluye scripts en R, gráficos de salida y el cuestionario.</p>
+            </div>
+            <div class="repo-tags">
+              <span class="pill acc2">Scripts + figuras</span>
+              <span class="pill">Instrumento</span>
+              <span class="pill">Chile</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout warn">
+          <strong>Nota honesta:</strong> un repo útil de tesis <em>no tiene que ser perfecto</em>. Fíjate que <code>uwlpuq</code> es código real de trabajo (¡y todavía le falta archivo <code>LICENSE</code> — ya hablaremos de eso!).
+        </div>
+
+        <aside class="notes">
+          Abrir al menos mvuorre/jepg-2023 y heelgueta/uwlpuq en el navegador para mostrar que un repo de psicología se ve simple y legible, no como un proyecto gigante de ingeniería.
+        </aside>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 7. GALERÍA 2: SOFTWARE / HERRAMIENTAS -->
+      <!-- ============================================================ -->
+      <section>
+        <div class="kicker">Bloque 2 · Galería de ejemplos reales (2/3)</div>
+        <h2>Software y herramientas abiertas en psicología</h2>
+
+        <div class="grid-2" style="margin-top: 12px;">
+          <div class="repo-card" style="border-color: rgba(56, 189, 248, 0.35);">
+            <div>
+              <div class="repo-name"><a href="https://github.com/heelgueta/comparePlots" target="_blank">heelgueta/comparePlots</a></div>
+              <p class="repo-desc" style="margin-top: 6px;">Módulo de <strong>jamovi</strong> para comparar distribuciones de varias variables en una escala compartida (Likert, raincloud, ridgeline, waffle…). Tiene <code>LICENSE</code>, <code>CITATION.cff</code> y <strong>DOI de Zenodo</strong>.</p>
+            </div>
+            <div class="repo-tags">
+              <span class="pill acc">jamovi + R</span>
+              <span class="pill ok">DOI Zenodo</span>
+              <span class="pill">GPL-2.0+</span>
+            </div>
+          </div>
+
+          <div class="repo-card" style="border-color: rgba(167, 139, 250, 0.35);">
+            <div>
+              <div class="repo-name"><a href="https://github.com/heelgueta/psyWiz" target="_blank">heelgueta/psyWiz</a></div>
+              <p class="repo-desc" style="margin-top: 6px;"><em>Psychometric Wizardry Tools</em>: colección abierta de herramientas para análisis psicométrico con documentación, tests y citación lista.</p>
+            </div>
+            <div class="repo-tags">
+              <span class="pill acc2">Psicometría</span>
+              <span class="pill">R / jamovi</span>
+              <span class="pill">CITATION.cff</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-top: 11px;">
+          <div class="repo-card">
+            <div class="repo-name"><a href="https://github.com/jamovi/jamovi" target="_blank">jamovi/jamovi</a></div>
+            <p class="repo-desc">Estadística abierta que une interfaz amigable y R.</p>
+          </div>
+          <div class="repo-card">
+            <div class="repo-name"><a href="https://github.com/yrosseel/lavaan" target="_blank">yrosseel/lavaan</a></div>
+            <p class="repo-desc">El estándar abierto de SEM / CFA en R.</p>
+          </div>
+          <div class="repo-card">
+            <div class="repo-name"><a href="https://github.com/jspsych/jsPsych" target="_blank">jspsych/jsPsych</a></div>
+            <p class="repo-desc">Experimentos conductuales en el navegador.</p>
+          </div>
+          <div class="repo-card">
+            <div class="repo-name"><a href="https://github.com/crsh/papaja" target="_blank">crsh/papaja</a></div>
+            <p class="repo-desc">Manuscritos APA reproducibles desde RMarkdown.</p>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Aquí se ve que buena parte de las herramientas que ya usamos en el doctorado (jamovi, lavaan, jsPsych) viven abiertas en GitHub — incluso puedes abrir un Issue si encuentras un bug o proponer mejoras.
+        </aside>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 8. GALERÍA 3: LIBROS, SITIOS Y ESTÁNDARES -->
+      <!-- ============================================================ -->
+      <section>
+        <div class="kicker">Bloque 2 · Galería de ejemplos reales (3/3)</div>
+        <h2>Libros, cursos, sitios y estándares abiertos</h2>
+
+        <div class="grid-2" style="margin-top: 12px;">
+          <div class="repo-card">
+            <div>
+              <div class="repo-name"><a href="https://github.com/Lakens/statistical_inferences" target="_blank">Lakens/statistical_inferences</a></div>
+              <p class="repo-desc" style="margin-top: 5px;">Libro completo <em>Improving Your Statistical Inferences</em> de Daniel Lakens: el código vive en GitHub y se publica gratis como web en <a href="https://lakens.github.io/statistical_inferences" target="_blank">GitHub Pages</a>.</p>
+            </div>
+            <div class="repo-tags"><span class="pill ok">Libro + Web</span><span class="pill">CC-BY-4.0</span></div>
+          </div>
+
+          <div class="repo-card">
+            <div>
+              <div class="repo-name"><a href="https://github.com/PsyTeachR/reprores-v6" target="_blank">PsyTeachR</a> &amp; <a href="https://github.com/djnavarro/rbook" target="_blank">djnavarro/rbook</a></div>
+              <p class="repo-desc" style="margin-top: 5px;">Cursos completos de psicología reproducible (Univ. de Glasgow) y el clásico <em>Learning Statistics with R</em> de Danielle Navarro, mantenidos abiertamente en repos.</p>
+            </div>
+            <div class="repo-tags"><span class="pill acc">Docencia abierta</span><span class="pill">Psicología + R</span></div>
+          </div>
+
+          <div class="repo-card">
+            <div>
+              <div class="repo-name"><a href="https://github.com/the-turing-way/the-turing-way" target="_blank">the-turing-way/the-turing-way</a></div>
+              <p class="repo-desc" style="margin-top: 5px;">Manual colaborativo de referencia mundial sobre ciencia de datos reproducible, ética y trabajo abierto.</p>
+            </div>
+            <div class="repo-tags"><span class="pill acc2">Guía comunitaria</span><span class="pill">Libro vivo</span></div>
+          </div>
+
+          <div class="repo-card">
+            <div>
+              <div class="repo-name"><a href="https://github.com/psych-ds/psych-DS" target="_blank">psych-ds/psych-DS</a></div>
+              <p class="repo-desc" style="margin-top: 5px;">Estándar de carpetas y metadatos diseñado específicamente para organizar y compartir datasets psicológicos.</p>
+            </div>
+            <div class="repo-tags"><span class="pill warn">Estándar datos</span><span class="pill">Psicología</span></div>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Destacar que GitHub Pages convierte cualquier repo con HTML/Quarto/Bookdown en una página web gratuita, estable y citable.
+        </aside>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 9. TRUCOS BACANES PARA PSICOLOGÍA -->
+      <!-- ============================================================ -->
+      <section>
+        <div class="kicker">Bloque 2 · Bonus track</div>
+        <h2>Trucos muy útiles de GitHub para psicología</h2>
+
+        <div class="grid-3" style="margin-top: 12px;">
+          <div class="card acc-border">
+            <div class="card-title"><span>🔗 OSF ↔ GitHub</span></div>
+            <p class="muted">Conecta tu repo dentro de tu proyecto en <strong>OSF</strong>: código en GitHub, preregistro y datos pesados en OSF, todo enlazado.</p>
+          </div>
+
+          <div class="card acc2-border">
+            <div class="card-title"><span>🕶️ Revisión doble ciego</span></div>
+            <p class="muted"><a href="https://anonymous.4open.science" target="_blank">anonymous.4open.science</a> genera un espejo anónimo de tu repo para revisores sin revelar tu nombre ni tu usuario.</p>
+          </div>
+
+          <div class="card ok-border">
+            <div class="card-title"><span>🏷️ DOI citable en 2 min</span></div>
+            <p class="muted">Conecta <strong>Zenodo</strong> + crea un <em>Release</em> (<code>v1.0</code>) y obtienes un DOI permanente + botón <em>Cite</em> con <code>CITATION.cff</code>.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>🌐 GitHub Pages gratis</span></div>
+            <p class="muted">Publica informes HTML (Quarto/Rmd: el revisor ve gráficos sin instalar R), tu <strong>CV/web</strong>, diapos o experimentos <code>jsPsych</code>.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>💬 Dirección de tesis</span></div>
+            <p class="muted">Usa <strong>Issues</strong> como bitácora de decisiones o respuestas a revisores (R1/R2), y <strong>Pull Requests</strong> para comentar scripts línea a línea.</p>
+          </div>
+
+          <div class="card warn-border">
+            <div class="card-title"><span>🤖 Actions + Education</span></div>
+            <p class="muted">Automatiza scripts gratis (ej. <a href="https://github.com/heelgueta/puq-weather" target="_blank">puq-weather</a>) y pide <a href="https://education.github.com/students" target="_blank">GitHub Education</a> gratis con tu correo UTA/UCN.</p>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Esta lámina suele ser la que hace "clic" en estudiantes de doctorado: revisión doble ciego (anonymous.4open.science), DOI de Zenodo para el CV/paper, informes HTML legibles sin instalar R, y GitHub Education gratis con correo .cl de UTA/UCN.
+        </aside>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 10. MODELO MENTAL: GIT VS GITHUB -->
+      <!-- ============================================================ -->
+      <section>
+        <div class="kicker">Bloque 3 · Modelo mental</div>
+        <h2>Ahora sí: qué es Git y qué es GitHub</h2>
+
+        <div class="grid-2" style="margin-top: 14px;">
+          <div class="card">
+            <div class="brand-head">
+              <svg viewBox="0 0 256 256" aria-label="Git">
+                <path fill="#F05133" d="M128 10 10 128l118 118 118-118L128 10z"/>
+                <path fill="#fff" d="M164 132c-6 0-11 4-13 9l-26-26c1-2 2-4 2-7 0-8-6-14-14-14s-14 6-14 14c0 3 1 5 2 7l-28 28c-2-1-4-2-7-2-8 0-14 6-14 14s6 14 14 14c6 0 11-4 13-9l27-27 27 27c-1 2-2 4-2 7 0 8 6 14 14 14s14-6 14-14-6-14-14-14z"/>
+              </svg>
+              <div>
+                <div style="font-size: 0.9em; font-weight: 700;">Git</div>
+                <div class="muted" style="font-size: 0.56em;">En tu computador · software libre (2005)</div>
+              </div>
+            </div>
+            <ul>
+              <li>Es la <strong>máquina del tiempo</strong> de una carpeta.</li>
+              <li>Guarda fotos exactas de tus cambios (quién, cuándo, qué línea y por qué).</li>
+              <li>Funciona sin internet y te deja volver atrás si rompes algo.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="brand-head">
+              <svg viewBox="0 0 256 256" aria-label="GitHub">
+                <path fill="#EAF0F6" d="M128 10C62 10 10 62 10 128c0 53 34 97 82 113 6 1 8-3 8-6v-20c-33 7-40-14-40-14-6-14-14-18-14-18-11-8 1-8 1-8 12 1 18 12 18 12 11 18 29 13 36 10 1-8 4-13 7-16-26-3-53-13-53-58 0-13 4-24 12-33-1-3-5-15 1-31 0 0 10-3 33 12 10-3 20-4 30-4s20 1 30 4c23-15 33-12 33-12 6 16 2 28 1 31 8 9 12 20 12 33 0 45-27 55-53 58 4 4 8 12 8 24v35c0 3 2 7 8 6 48-16 82-60 82-113C246 62 194 10 128 10z"/>
+              </svg>
+              <div>
+                <div style="font-size: 0.9em; font-weight: 700;">GitHub</div>
+                <div class="muted" style="font-size: 0.56em;">En la nube · plataforma web (2008 / Microsoft)</div>
+              </div>
+            </div>
+            <ul>
+              <li>Es la <strong>vitrina y el respaldo</strong> para tus repositorios Git.</li>
+              <li>Pueden ser <strong>privados</strong> (solo tú o tu equipo) o <strong>públicos</strong>.</li>
+              <li>Te suma web gratis, issues, colaboración y conexión con OSF/Zenodo.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Analogía rápida:</strong> Git es el motor que guarda versiones en tu PC; GitHub es la nube donde las respaldas y compartes (como tu documento vs. Google Drive, o tus fotos vs. Instagram).
+        </div>
+
+        <aside class="notes">
+          Mantenerlo ultra simple. Recalcar que Git funciona localmente y es abierto; GitHub es solo el servicio más popular para alojarlo (también existen GitLab y Codeberg).
+        </aside>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 11. SOLO 5 PALABRAS -->
+      <!-- ============================================================ -->
+      <section>
+        <div class="kicker">Bloque 3 · Vocabulario mínimo real</div>
+        <h2>Solo 5 palabras para sobrevivir el primer mes</h2>
+        <h3>Olvida los manuales de 40 comandos: con esto trabajas perfecto</h3>
+
+        <div class="vocab-grid">
+          <div class="vocab-card">
+            <div class="vocab-word">repo</div>
+            <div class="vocab-def">Carpeta de tu proyecto con historial. Regla simple: <strong>1 proyecto = 1 repo</strong>.</div>
+          </div>
+
+          <div class="vocab-card">
+            <div class="vocab-word">commit</div>
+            <div class="vocab-def">Un <strong>save point</strong> con nota breve.<br><span class="muted">"Agrega modelo CFA"</span></div>
+          </div>
+
+          <div class="vocab-card">
+            <div class="vocab-word">clone</div>
+            <div class="vocab-def">Bajar un repo desde GitHub a tu PC. Se hace <strong>una sola vez</strong> por equipo.</div>
+          </div>
+
+          <div class="vocab-card">
+            <div class="vocab-word">push</div>
+            <div class="vocab-def"><strong>Subir</strong> tus commits locales hacia GitHub.</div>
+          </div>
+
+          <div class="vocab-card">
+            <div class="vocab-word">pull</div>
+            <div class="vocab-def"><strong>Traer</strong> cambios nuevos desde GitHub (si editaste en otro PC o con coautores).</div>
+          </div>
+        </div>
+
+        <div class="callout ok" style="margin-top: 18px;">
+          ¿Y <code>branch</code>, <code>merge</code>, <code>rebase</code>, <code>stash</code>, <code>cherry-pick</code>? <strong>Déjalos para cuando los necesites.</strong> Los primeros meses trabaja tranquilo/a en una sola rama (<code>main</code>).
+        </div>
+
+        <aside class="notes">
+          Contraste directo con la charla de ACMME: allá pusimos 12 términos de golpe y fue intimidante. Estas 5 palabras cubren el 95% del flujo individual de un doctorado.
+        </aside>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 12. 5 CAMINOS PARA SUBIR TU PRIMER REPO -->
+      <!-- ============================================================ -->
+      <section>
+        <div class="kicker">Bloque 4 · Cómo empezar sin sufrir</div>
+        <h2>5 caminos para crear tu primer repo y subir archivos</h2>
+
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Camino</th>
+              <th>Qué necesitas</th>
+              <th>Cuándo conviene</th>
+              <th>El "pero"</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Navegador</strong><br><span class="mono muted">github.com</span></td>
+              <td>Solo cuenta (0 instalaciones)</td>
+              <td>Perder el miedo hoy; subir materiales puntuales o editar un <code>README</code>.</td>
+              <td>Incómodo si cambias scripts todos los días.</td>
+            </tr>
+            <tr class="hl">
+              <td><strong>2. GitHub Desktop</strong> <span class="pill ok">Recomendado</span></td>
+              <td>App gratis (Win/Mac)</td>
+              <td><strong>Mejor puerta de entrada:</strong> visual, ves cambios en verde/rojo, cero terminal.</td>
+              <td>Es una ventana extra fuera de R/Python.</td>
+            </tr>
+            <tr>
+              <td><strong>3. RStudio / Positron</strong></td>
+              <td>Git + 5 min de token (<code>usethis</code>)</td>
+              <td>Ya vives en RStudio: pestaña <em>Git</em> directo dentro de tu <code>.Rproj</code>.</td>
+              <td>Configurar la credencial la 1ª vez enreda un poco.</td>
+            </tr>
+            <tr>
+              <td><strong>4. VS Code</strong></td>
+              <td>Git + login GitHub</td>
+              <td>Mezclas R, Python, Quarto o LaTeX; panel <em>Source Control</em> muy cómodo.</td>
+              <td>Tiene mil botones si nunca lo has usado.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Agentes de IA</strong><br><span class="muted">Claude / Antigravity / Codex</span></td>
+              <td>CLI o IDE con agente</td>
+              <td>Le pides en español: <em>"crea .gitignore, README y prepara el commit"</em>.</td>
+              <td><strong>Nunca</strong> hagas <code>push</code> sin revisar qué sube.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <aside class="notes">
+          Insistir en que no hay "camino superior". Empezar por web hoy y pasar a GitHub Desktop la próxima semana es una ruta totalmente válida.
+        </aside>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 13. PLOT TWIST 2026: GIT + IA -->
+      <!-- ============================================================ -->
+      <section>
+        <div class="kicker">Bloque 4 · El factor 2026</div>
+        <h2>Git + agentes de IA: mejor combo, pero con cinturón</h2>
+
+        <div class="grid-2" style="margin-top: 12px;">
+          <div class="card ok-border">
+            <div class="card-title"><span>✅ Por qué se llevan tan bien</span></div>
+            <ul>
+              <li><strong>Te saltas la fricción técnica:</strong> puedes pedir en lenguaje natural crear <code>.gitignore</code>, redactar el <code>README</code>, ordenar carpetas o resolver un error de Git.</li>
+              <li><strong>Git es tu red de seguridad contra la IA:</strong> si un agente edita tu script y rompe un análisis que funcionaba, ves el <code>diff</code> línea a línea y vuelves atrás en un clic.</li>
+            </ul>
+          </div>
+
+          <div class="card bad-border">
+            <div class="card-title"><span>⚠️ La regla que NO puedes saltar</span></div>
+            <ul>
+              <li>Un agente puede ejecutar comandos en 1 segundo — incluido subir archivos a internet.</li>
+              <li><strong>Siempre revisa qué archivos están listos para subirse</strong> antes de confirmar un <code>push</code>.</li>
+              <li>Si tu carpeta tiene datos crudos de participantes, asegúrate primero de tenerlos en <code>.gitignore</code> (o fuera del repo).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Buen hábito con IA:</strong> haz un <code>commit</code> limpio <em>antes</em> de pedirle cambios grandes a Claude / Antigravity / Codex. Así siempre tienes un punto seguro al cual volver.
+        </div>
+
+        <aside class="notes">
+          Muchos estudiantes ya usan ChatGPT/Claude/Codex para R y Python. Conectar Git como "red de seguridad" para trabajar con IA les hace sentido inmediato.
+        </aside>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 14. DEMO 1: WEB -->
+      <!-- ============================================================ -->
+      <section>
+        <div class="kicker">Bloque 4 · Demo en vivo 1</div>
+        <h2>Camino 1: tu primer repo en 3 minutos (solo web)</h2>
+
+        <div class="grid-2" style="margin-top: 14px;">
+          <div class="card acc-border">
+            <div class="card-title"><span>Qué vamos a hacer ahora</span><span class="pill acc">En vivo</span></div>
+            <ol>
+              <li>Abrir <a href="https://github.com" target="_blank">github.com</a> → <code>+</code> → <strong>New repository</strong>.</li>
+              <li>Nombre corto sin espacios + <strong>Private</strong> + marcar <code>README</code>.</li>
+              <li><strong>Add file → Upload files</strong>: arrastrar la plantilla <code>starter-proyecto-psicologia/</code>.</li>
+              <li>Editar el <code>README.md</code> en el navegador y mirar el historial de commits.</li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>Qué trae la plantilla</span><span class="pill">Lista para usar</span></div>
+            <div class="codebox" style="margin-top: 6px;">starter-proyecto-psicologia/
+├── README.md
+├── .gitignore          <span class="cm"># bloquea data/raw/</span>
+├── LICENSE             <span class="cm"># MIT + CC-BY 4.0</span>
+├── CITATION.cff        <span class="cm"># botón "Cite"</span>
+├── data/
+│   ├── raw/            <span class="cm"># solo local</span>
+│   └── clean/encuesta_simulada.csv
+└── scripts/01_analisis_ejemplo.R</div>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Cambiar a Chrome y hacer la demo real en github.com. Mostrar que en 3 minutos ya existe un repo limpio, privado, con README, datos simulados y script de R.
+        </aside>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 15. DEMO 2: LOCAL -> GITHUB -->
+      <!-- ============================================================ -->
+      <section>
+        <div class="kicker">Bloque 4 · Demo en vivo 2</div>
+        <h2>Camino 2–5: editar en tu computador → commit → push</h2>
+
+        <div class="grid-2" style="margin-top: 14px;">
+          <div class="card acc2-border">
+            <div class="card-title"><span>El ciclo diario (3 pasos)</span><span class="pill acc2">En vivo</span></div>
+            <ol>
+              <li><strong>Editas</strong> un archivo real en tu PC (<code>01_analisis_ejemplo.R</code> o esta misma diapositiva 👀).</li>
+              <li><strong>Revisas el diff</strong> (verde = agregado, rojo = quitado) y guardas un <strong>commit</strong> con nota clara.</li>
+              <li>Haces <strong>push</strong> y el cambio aparece en GitHub con fecha, autor e historial completo.</li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>Y el "show off" útil</span><span class="pill ok">2 min</span></div>
+            <ul>
+              <li>Botón <strong>Cite this repository</strong> + DOI Zenodo en <a href="https://github.com/heelgueta/comparePlots" target="_blank">comparePlots</a>.</li>
+              <li>Gráfico actualizado solo cada día en <a href="https://github.com/heelgueta/puq-weather" target="_blank">puq-weather</a> (GitHub Actions).</li>
+              <li>Ver historial de commits de este mismo taller (¡incluido el <em>"HOLA! chao!"</em> de ACMME!).</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Aquí puedes hacer una edición en vivo (por ejemplo en 01_analisis_ejemplo.R o en este index.html), mostrar el diff en GitHub Desktop / VS Code / RStudio o terminal, hacer commit y push, y refrescar en GitHub.
+        </aside>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 16. POR QUÉ SÍ -->
+      <!-- ============================================================ -->
+      <section>
+        <div class="kicker">Bloque 5 · Balance honesto</div>
+        <h2>Por qué SÍ vale la pena en el doctorado</h2>
+
+        <div class="grid-2" style="margin-top: 12px;">
+          <div class="card ok-border">
+            <div class="card-title"><span>🧠 Para ti mismo/a (tu mayor beneficiario)</span></div>
+            <ul>
+              <li>Puedes experimentar con modelos sin miedo a destruir lo que ya funcionaba.</li>
+              <li>Sabes exactamente qué versión generó cada tabla y figura de tu tesis.</li>
+              <li><strong>Repos privados son gratis:</strong> trabajas en privado todo el año y abres el candado el día que envías el paper.</li>
+            </ul>
+          </div>
+
+          <div class="card acc-border">
+            <div class="card-title"><span>🌍 Para tu carrera y tu comunidad</span></div>
+            <ul>
+              <li>Cumples fácil con requisitos de ciencia abierta (revistas, ANID/FONDECYT, revisores).</li>
+              <li>Colaboración ordenada con tu director/a y coautores (sin pisarse archivos).</li>
+              <li>Portafolio público verificable, DOI citable y web académica sin pagar hosting.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout ok">
+          Incluso si <strong>nunca haces público un repo</strong>, usar Git + GitHub privado ya te ahorra dolores de cabeza enormes durante la tesis.
+        </div>
+
+        <aside class="notes">
+          Muchos se frenan por pudor ("mi código es feo, no quiero que nadie lo vea"). Recalcar que pueden partir 100% en privado y solo publicar lo que quieran cuando esté maduro.
+        </aside>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 17. POR QUÉ NO / ALERTAS ROJAS -->
+      <!-- ============================================================ -->
+      <section>
+        <div class="kicker">Bloque 5 · Balance honesto</div>
+        <h2>Por qué NO (y alertas rojas en psicología)</h2>
+
+        <div class="grid-2" style="margin-top: 12px;">
+          <div class="card bad-border">
+            <div class="card-title"><span>🚨 1. Datos sensibles o identificables (PII)</span></div>
+            <p>RUT, nombres, correos, IPs, clínica, entrevistas o cruces raros que reidentifiquen personas: <strong>NUNCA en GitHub</strong>.</p>
+            <p class="warn" style="margin-top: 6px;"><strong>Trampa clave:</strong> borrar un archivo en el commit siguiente <em>NO lo borra del historial de Git</em>.</p>
+          </div>
+
+          <div class="card warn-border">
+            <div class="card-title"><span>📦 2. Archivos pesados o binarios</span></div>
+            <p>Videos de sesiones, audios, fMRI o bases &gt;50–100 MB no pertenecen a Git (límite 100 MB; no se pueden comparar línea a línea).</p>
+            <p class="muted" style="margin-top: 6px;"><strong>Solución:</strong> súbelos a <strong>OSF, Zenodo o Dataverse</strong> y enlázalos desde el <code>README</code>.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>🧱 3. Querer aprender todo el día 1</span></div>
+            <p>Si partes estudiando <em>rebasing</em> y 5 ramas paralelas, lo vas a odiar. Mantén el flujo chico hasta que sea hábito.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>🏢 4. Dependencia de Microsoft</span></div>
+            <p>GitHub es una plataforma privada de Microsoft. La tranquilidad: <strong>Git es abierto</strong> — en 1 minuto migras tu repo completo a <a href="https://codeberg.org" target="_blank">Codeberg</a>, <a href="https://gitlab.com" target="_blank">GitLab</a> u OSF.</p>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Este es un punto crucial para psicología: el Comité de Ética y el consentimiento informado mandan. Si no hay permiso explícito para compartir datos anonimizados, se comparten SOLO los scripts (o datos sintéticos).
+        </aside>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 18. .GITIGNORE -->
+      <!-- ============================================================ -->
+      <section>
+        <div class="kicker">Bloque 5 · Higiene y privacidad</div>
+        <h2>Tu escudo anti-desastres: <span class="mono accent">.gitignore</span></h2>
+
+        <div class="grid-2" style="margin-top: 12px; align-items: start;">
+          <div class="codebox" style="line-height: 1.38;"><span class="cm"># 1. Datos crudos e identificables (NUNCA subir)</span>
+data/raw/*
+!data/raw/README.md
+*identificable*
+*.sav
+*.xlsx
+<span class="cm"># 2. Claves y tokens</span>
+.env
+*secret*
+<span class="cm"># 3. Basura de R / Python / sistema</span>
+.Rhistory
+.RData
+.Rproj.user/
+__pycache__/
+.DS_Store
+<span class="cm"># 4. Audio y video pesados (van a OSF/Zenodo)</span>
+*.mp4
+*.wav</div>
+
+          <div>
+            <div class="card">
+              <div class="card-title"><span>Qué hace este archivo</span></div>
+              <ul>
+                <li>Es un archivo de texto plano en la raíz del repo.</li>
+                <li>Todo lo que coincida con estas líneas queda <strong>invisible para Git</strong>: no se sube ni por accidente.</li>
+              </ul>
+            </div>
+
+            <div class="card ok-border" style="margin-top: 11px;">
+              <div class="card-title"><span>Regla práctica para datos</span></div>
+              <ul>
+                <li><code>data/raw/</code> → solo en tu PC (ignorado).</li>
+                <li><code>00_limpieza.R</code> → borra identificadores.</li>
+                <li><code>data/clean/</code> → solo si ética y consentimiento permiten datos anonimizados (o un CSV <strong>sintético</strong>).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Mostrar que la plantilla starter-proyecto-psicologia/ ya trae este .gitignore listo para copiar y pegar a cualquier proyecto.
+        </aside>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 19. LICENCIAS Y CITACIÓN -->
+      <!-- ============================================================ -->
+      <section>
+        <div class="kicker">Bloque 5 · Licencias y crédito académico</div>
+        <h2>Licencias (sin volverse abogado/a)</h2>
+
+        <div class="callout bad" style="margin-top: 6px;">
+          <strong>El mito más común:</strong> <em>"Como el repo es público, cualquiera puede reusar mis scripts."</em><br>
+          <strong>Falso:</strong> sin archivo <code>LICENSE</code> aplica <strong>Todos los derechos reservados</strong>. Nadie puede reutilizar tu trabajo legalmente.
+        </div>
+
+        <div class="grid-2" style="margin-top: 11px;">
+          <div class="card acc-border">
+            <div class="card-title"><span>Para CÓDIGO (R, Python, software)</span><span class="pill acc">Scripts</span></div>
+            <ul>
+              <li><strong>MIT:</strong> simple y permisiva — úsalo y modifícalo manteniendo mi autoría.</li>
+              <li><strong>GPL-3.0:</strong> si redistribuyes una versión mejorada, también debe ser abierta.</li>
+            </ul>
+          </div>
+
+          <div class="card ok-border">
+            <div class="card-title"><span>Para DATOS, textos y cuestionarios</span><span class="pill ok">Materiales</span></div>
+            <ul>
+              <li><strong>CC-BY 4.0:</strong> uso libre dando crédito a la autoría.</li>
+              <li><strong>CC0:</strong> dominio público (ideal para datasets pequeños; en ciencia igual se cita).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top: 11px;">
+          <strong>Regla de oro:</strong> no uses CC-BY para código ni MIT para cuestionarios. Si tu repo mezcla ambos, pon una <strong>licencia dual</strong> (como en la plantilla) + un archivo <code>CITATION.cff</code>. Referencia rápida: <a href="https://choosealicense.com" target="_blank">choosealicense.com</a>.
+        </div>
+
+        <aside class="notes">
+          Aquí puedes mencionar con humor que tus propios repos más antiguos (uwlpuq, mapa-eh2-rt) no tenían LICENSE todavía, mientras que comparePlots y psyWiz ya tienen LICENSE + CITATION.cff + DOI Zenodo.
+        </aside>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 20. CHECKLIST PARA ESTA SEMANA -->
+      <!-- ============================================================ -->
+      <section>
+        <div class="kicker">Cierre · Paso a paso realista</div>
+        <h2>Tu checklist mínimo para empezar esta semana</h2>
+
+        <div class="grid-2" style="margin-top: 14px;">
+          <div class="card">
+            <ol>
+              <li class="fragment">Crea tu cuenta en <a href="https://github.com" target="_blank">github.com</a> y pide <strong>GitHub Education</strong> con tu correo UTA/UCN.</li>
+              <li class="fragment">Elige <strong>un solo proyecto chico</strong> (no migres toda tu tesis de una vez).</li>
+              <li class="fragment">Parte en <strong>Privado</strong> si te da más calma.</li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <ol start="4">
+              <li class="fragment">Pon <code>.gitignore</code> + un <code>README.md</code> de 5 líneas desde el día 1.</li>
+              <li class="fragment">Haz <strong>commits chicos</strong> con mensajes humanos y <code>push</code> frecuente.</li>
+              <li class="fragment">Antes de abrirlo al público: chequeo ético/anonimización + <code>LICENSE</code> + <code>CITATION.cff</code>.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="callout ok" style="margin-top: 14px;">
+          <strong>No busques el flujo perfecto el primer día.</strong> Un repo privado con 3 scripts y un <code>README</code> honesto ya es infinitamente mejor que <code>tesis_FINAL_v4_ok.R</code>.
+        </div>
+
+        <aside class="notes">
+          Cerrar quitando presión: adoptar Git/GitHub es gradual.
+        </aside>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- 21. MATERIALES Y PREGUNTAS -->
+      <!-- ============================================================ -->
+      <section data-transition="fade">
+        <div class="kicker">Recursos + Conversación</div>
+        <h2>Preguntas, dudas y materiales</h2>
+
+        <div class="grid-2" style="margin-top: 14px;">
+          <div class="card acc-border">
+            <div class="card-title"><span>📂 Todo queda en este repo</span></div>
+            <ul>
+              <li><a href="https://github.com/heelgueta/acmme-git-workshop" target="_blank" class="mono">github.com/heelgueta/acmme-git-workshop</a></li>
+              <li>Carpeta <span class="mono accent">uta-ucn-2026/</span>:</li>
+              <li>→ <code>index.html</code> (estas diapositivas)</li>
+              <li>→ <code>GUIA-PRIMER-REPO.md</code> (guía de bolsillo + todos los links)</li>
+              <li>→ <code>starter-proyecto-psicologia/</code> (plantilla lista para usar)</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>👋 Seguimos en contacto</span></div>
+            <p style="font-size: 0.76em; margin-top: 8px;"><strong>Herman Elgueta Sepúlveda</strong></p>
+            <p class="muted">Psicología · Universidad de Magallanes</p>
+            <p class="mono" style="margin-top: 8px;">@heelgueta · herman.elgueta@umag.cl</p>
+            <div class="hr"></div>
+            <div class="logos" style="margin-top: 8px;">
+              <img src="assets/uta.png" alt="UTA" style="height: 36px;">
+              <img src="assets/ucn.png" alt="UCN" style="height: 36px;">
+              <img src="assets/umag.png" alt="UMAG" style="height: 30px;">
+              <img src="assets/lamp.png" alt="LAMP" style="height: 30px;">
+            </div>
+          </div>
+        </div>
+
+        <aside class="notes">
+          Abrir espacio para preguntas tanto en sala (UTA Arica) como por Zoom/chat (UCN).
+        </aside>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      slideNumber: 'c/t',
+      controls: true,
+      progress: true,
+      center: true,
+      transition: 'slide',
+      backgroundTransition: 'fade',
+      keyboard: true,
+      overview: true,
+      touch: true,
+      plugins: [RevealNotes],
+
+      width: 1120,
+      height: 630,
+      margin: 0.045,
+      minScale: 0.45,
+      maxScale: 2.0
+    });
+  </script>
+</body>
+</html>

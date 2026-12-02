@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Si usas estos scripts o materiales en tu investigación, por favor cítalos así:"
+type: software
+title: "Título de tu estudio o repositorio de análisis"
+version: 0.1.0
+date-released: 2026-12-02
+license: MIT
+authors:
+  - family-names: "Apellido"
+    given-names: "Nombre"
+    affiliation: "Doctorado en Psicología, UTA / UCN"
+    orcid: "https://orcid.org/0000-0000-0000-0000"
+keywords:
+  - psicología
+  - ciencia abierta
+  - análisis reproducible

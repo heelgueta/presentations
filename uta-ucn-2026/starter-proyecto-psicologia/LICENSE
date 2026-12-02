@@ -1,0 +1,42 @@
+Licencia dual para proyecto de investigación (reemplaza [AÑO] y [TU NOMBRE])
+=============================================================================
+
+Este repositorio contiene dos tipos de archivos con licencias distintas:
+
+1. CÓDIGO (scripts/, funciones de análisis) -> Licencia MIT
+2. MATERIALES, DOCUMENTACIÓN Y DATOS SIMULADOS/ANONIMIZADOS -> CC-BY 4.0
+
+-----------------------------------------------------------------------------
+1. MIT License (aplica a todo el código fuente)
+-----------------------------------------------------------------------------
+
+Copyright (c) [AÑO] [TU NOMBRE]
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-----------------------------------------------------------------------------
+2. Creative Commons Attribution 4.0 International (CC-BY 4.0)
+   (aplica a textos, materiales, documentación y datos en data/clean/)
+-----------------------------------------------------------------------------
+
+Eres libre de compartir y adaptar estos materiales y datos para cualquier fin,
+incluso comercial, siempre que otorgues el crédito apropiado a la autoría
+original, incluyas un enlace a la licencia e indiques si se realizaron cambios.
+
+Texto legal completo: https://creativecommons.org/licenses/by/4.0/legalcode
